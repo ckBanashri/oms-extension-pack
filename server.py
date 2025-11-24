@@ -11,12 +11,14 @@ CDT_FOLDER = Path(r"C:\Users\harshi.chandrafari_a\Desktop\oms-extension-pack\cdt
 
 def parse_flow_data() -> List[Dict]:
     """Parse YFS_FLOW.cdt file and return list of flows."""
-    flow_file = CDT_FOLDER / "YFS_FLOW.cdt"
+    flow_file = CDT_FOLDER / "YFS_FLOW.cdt.xml"
     if not flow_file.exists():
         return []
     
     tree = ET.parse(flow_file)
     root = tree.getroot()
+    print("Root tag:", root.tag)
+    print("First 200 chars:", ET.tostring(root, encoding='unicode')[:200])
     
     flows = []
     for flow in root.findall('Flow'):
@@ -39,7 +41,7 @@ def parse_flow_data() -> List[Dict]:
 
 def parse_subflow_data() -> List[Dict]:
     """Parse YFS_SUB_FLOW.cdt file and return list of subflows."""
-    subflow_file = CDT_FOLDER / "YFS_SUB_FLOW.cdt"
+    subflow_file = CDT_FOLDER / "YFS_SUB_FLOW.cdt.xml"
     if not subflow_file.exists():
         return []
     
@@ -65,7 +67,7 @@ def parse_subflow_data() -> List[Dict]:
 
 def parse_graph_ui_data() -> List[Dict]:
     """Parse YFS_GRAPH_UI.cdt file and return list of graph UIs."""
-    graph_ui_file = CDT_FOLDER / "YFS_GRAPH_UI.cdt"
+    graph_ui_file = CDT_FOLDER / "YFS_GRAPH_UI.cdt.xml"
     if not graph_ui_file.exists():
         return []
     
