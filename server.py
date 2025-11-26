@@ -419,7 +419,7 @@ import html
 mcp = FastMCP()
 
 # Path to CDT files directory
-CDT_FOLDER = Path(r"C:\Users\harshi.chandrafari_a\Desktop\oms-extension-pack\cdt_folder")
+CDT_FOLDER = Path(r"C:\Users\Admin\Downloads\oms-extension-pack\oms-extension-pack\cdt_folder")
 
 @mcp.tool()
 def get_flow_info(flow_name: str) -> str:
